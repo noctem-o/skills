@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "execution_authorised": false,
+  "as_of": "2026-12-18T12:00:00Z",
+  "target": "Synthetic Noetome PR #9 fixture (not actual PR data)",
+  "window": "Illustrative same-day snapshots",
+  "revision": "synthetic-r2",
+  "goal": "Determine whether remediation was published and independently accepted.",
+  "evidence": [
+    {
+      "id": "checkpoint",
+      "locator": "fixture://checkpoint",
+      "observed_at": "2026-12-18T09:00:00Z",
+      "recorded_at": "2026-12-18T09:00:00Z",
+      "role": "author",
+      "revision": "synthetic-r2",
+      "summary": "Remediation exists locally; not published at this checkpoint."
+    },
+    {
+      "id": "receipt",
+      "locator": "fixture://receipt",
+      "observed_at": "2026-12-18T10:00:00Z",
+      "recorded_at": "2026-12-18T10:00:00Z",
+      "role": "repository",
+      "revision": "synthetic-r2",
+      "summary": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+    },
+    {
+      "id": "author-95",
+      "locator": "fixture://author-95",
+      "observed_at": "2026-12-18T10:00:00Z",
+      "recorded_at": "2026-12-18T10:00:00Z",
+      "role": "author",
+      "revision": "synthetic-r2",
+      "summary": "Author reported 95 tests passed; no independent audit artifact supplied."
+    }
+  ],
+  "claims": [
+    {
+      "subject": "synthetic-noetome-pr-9",
+      "revision": "synthetic-r2",
+      "scope": "remediation",
+      "aspect": "publication",
+      "status": "OBSERVED",
+      "value": "published",
+      "source_ids": [
+        "receipt"
+      ],
+      "superseded_ids": [
+        "checkpoint"
+      ],
+      "explanation": "Later repository receipt supports publication at the same revision; earlier local checkpoint is historical."
+    },
+    {
+      "subject": "synthetic-noetome-pr-9",
+      "revision": "synthetic-r2",
+      "scope": "remediation",
+      "aspect": "author-validation",
+      "status": "REPORTED",
+      "value": "pass",
+      "source_ids": [
+        "author-95"
+      ],
+      "superseded_ids": [],
+      "explanation": "95 tests reported by author, not independent evidence."
+    },
+    {
+      "subject": "synthetic-noetome-pr-9",
+      "revision": "synthetic-r2",
+      "scope": "remediation",
+      "aspect": "independent-audit",
+      "status": "UNKNOWN",
+      "value": null,
+      "source_ids": [],
+      "superseded_ids": [],
+      "explanation": "No independent audit for this revision was supplied; closure is not established."
+    },
+    {
+      "subject": "synthetic-noetome-pr-9",
+      "revision": "synthetic-r2",
+      "scope": "remediation",
+      "aspect": "acceptance",
+      "status": "UNKNOWN",
+      "value": null,
+      "source_ids": [],
+      "superseded_ids": [],
+      "explanation": "No authorised acceptance record supplied."
+    }
+  ],
+  "constraints": [
+    "Read only; no tests, agent dispatch or publication."
+  ],
+  "gaps": [
+    "Independent audit and authorised acceptance for synthetic-r2 are not evidenced."
+  ],
+  "coverage": [
+    {
+      "source": "Synthetic fixture",
+      "status": "checked",
+      "note": "No live repository or private history was accessed."
+    }
+  ],
+  "proposed_next_action": {
+    "description": "Request independent verification of the published remediation, if separately authorised.",
+    "acceptance_criteria": [
+      "Audit matches the published revision and scoped remediation.",
+      "Independent verdict and supporting evidence are recorded."
+    ]
+  }
+}
