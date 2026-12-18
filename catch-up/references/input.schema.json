@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catch-up normalised observations v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "as_of",
+    "records",
+    "required"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "subject",
+          "revision",
+          "scope",
+          "aspect",
+          "observed_at",
+          "recorded_at",
+          "value",
+          "basis",
+          "source",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aspect": {
+            "enum": [
+              "proposal",
+              "implementation",
+              "publication",
+              "author-validation",
+              "independent-audit",
+              "acceptance",
+              "decision",
+              "constraint",
+              "blocker"
+            ]
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "enum": [
+              "OBSERVED",
+              "REPORTED",
+              "INFERRED"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "locator",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "repository",
+                  "author",
+                  "independent-auditor",
+                  "acceptance-authority",
+                  "decision-authority",
+                  "other"
+                ]
+              }
+            }
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tests_passed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "subject",
+          "revision",
+          "scope",
+          "aspect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aspect": {
+            "enum": [
+              "proposal",
+              "implementation",
+              "publication",
+              "author-validation",
+              "independent-audit",
+              "acceptance",
+              "decision",
+              "constraint",
+              "blocker"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

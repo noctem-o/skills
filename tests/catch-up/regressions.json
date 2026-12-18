@@ -1,0 +1,865 @@
+[
+  {
+    "name": "noetome-9-dot-scenario",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "checkpoint",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "local-only",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://checkpoint",
+            "role": "author"
+          },
+          "detail": "Remediation exists locally; not published at this checkpoint."
+        },
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        },
+        {
+          "id": "author-95",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "author-validation",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "pass",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://author-95",
+            "role": "author"
+          },
+          "detail": "Author reported 95 tests passed; no independent audit artifact supplied.",
+          "tests_passed": 95
+        }
+      ],
+      "required": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit"
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "acceptance"
+        }
+      ]
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "OBSERVED",
+          "value": "published",
+          "source_ids": [
+            "receipt"
+          ],
+          "superseded_ids": [
+            "checkpoint"
+          ]
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "author-validation",
+          "status": "REPORTED",
+          "value": "pass",
+          "source_ids": [
+            "author-95"
+          ],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "status": "UNKNOWN",
+          "value": null,
+          "source_ids": [],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "acceptance",
+          "status": "UNKNOWN",
+          "value": null,
+          "source_ids": [],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "later-author-report-cannot-close-audit",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "audit",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "fail",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://audit",
+            "role": "independent-auditor"
+          },
+          "detail": "fail"
+        },
+        {
+          "id": "author",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "pass",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://author",
+            "role": "author"
+          },
+          "detail": "pass"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "status": "OBSERVED",
+          "value": "fail",
+          "source_ids": [
+            "audit"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {
+        "author": "source role/basis cannot establish aspect"
+      }
+    }
+  },
+  {
+    "name": "different-revisions-stay-separate",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "old-audit",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r1",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "pass",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://old-audit",
+            "role": "independent-auditor"
+          },
+          "detail": "pass"
+        },
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        }
+      ],
+      "required": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit"
+        }
+      ]
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r1",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "status": "OBSERVED",
+          "value": "pass",
+          "source_ids": [
+            "old-audit"
+          ],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "OBSERVED",
+          "value": "published",
+          "source_ids": [
+            "receipt"
+          ],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "independent-audit",
+          "status": "UNKNOWN",
+          "value": null,
+          "source_ids": [],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "same-scope-conflicting-receipts",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        },
+        {
+          "id": "receipt-2",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "local-only",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt-2",
+            "role": "repository"
+          },
+          "detail": "local-only"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "CONFLICTED",
+          "value": null,
+          "source_ids": [
+            "receipt",
+            "receipt-2"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "same-revision-different-scope",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "small",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "unit tests",
+          "aspect": "author-validation",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "pass",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://small",
+            "role": "author"
+          },
+          "detail": "pass"
+        },
+        {
+          "id": "large",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "integration",
+          "aspect": "author-validation",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "fail",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://large",
+            "role": "author"
+          },
+          "detail": "fail"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "unit tests",
+          "aspect": "author-validation",
+          "status": "REPORTED",
+          "value": "pass",
+          "source_ids": [
+            "small"
+          ],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "integration",
+          "aspect": "author-validation",
+          "status": "REPORTED",
+          "value": "fail",
+          "source_ids": [
+            "large"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "unknown-revision-not-joined",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "unknown",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": null,
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://unknown",
+            "role": "repository"
+          },
+          "detail": "published"
+        },
+        {
+          "id": "checkpoint",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "local-only",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://checkpoint",
+            "role": "author"
+          },
+          "detail": "Remediation exists locally; not published at this checkpoint."
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "REPORTED",
+          "value": "local-only",
+          "source_ids": [
+            "checkpoint"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {
+        "unknown": "unknown revision; not joinable"
+      }
+    }
+  },
+  {
+    "name": "as-of-excludes-late-knowledge",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "checkpoint",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "local-only",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://checkpoint",
+            "role": "author"
+          },
+          "detail": "Remediation exists locally; not published at this checkpoint."
+        },
+        {
+          "id": "later-record",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T13:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://later-record",
+            "role": "repository"
+          },
+          "detail": "published"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "REPORTED",
+          "value": "local-only",
+          "source_ids": [
+            "checkpoint"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {
+        "later-record": "after as-of"
+      }
+    }
+  },
+  {
+    "name": "unknown-time-excluded",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "no-time",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": null,
+          "recorded_at": null,
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://no-time",
+            "role": "repository"
+          },
+          "detail": "published"
+        },
+        {
+          "id": "checkpoint",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "local-only",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://checkpoint",
+            "role": "author"
+          },
+          "detail": "Remediation exists locally; not published at this checkpoint."
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "REPORTED",
+          "value": "local-only",
+          "source_ids": [
+            "checkpoint"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {
+        "no-time": "unknown time"
+      }
+    }
+  },
+  {
+    "name": "acceptance-not-inferred-from-green-ci",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "author-95",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "author-validation",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "pass",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://author-95",
+            "role": "author"
+          },
+          "detail": "Author reported 95 tests passed; no independent audit artifact supplied.",
+          "tests_passed": 95
+        },
+        {
+          "id": "ci-claims-accepted",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "acceptance",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "accepted",
+          "basis": "INFERRED",
+          "source": {
+            "locator": "fixture://ci-claims-accepted",
+            "role": "other"
+          },
+          "detail": "accepted"
+        }
+      ],
+      "required": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "acceptance"
+        }
+      ]
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "author-validation",
+          "status": "REPORTED",
+          "value": "pass",
+          "source_ids": [
+            "author-95"
+          ],
+          "superseded_ids": []
+        },
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "acceptance",
+          "status": "UNKNOWN",
+          "value": null,
+          "source_ids": [],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {
+        "ci-claims-accepted": "source role/basis cannot establish aspect"
+      }
+    }
+  },
+  {
+    "name": "revert-not-inferred",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        },
+        {
+          "id": "closed",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "closed",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://closed",
+            "role": "repository"
+          },
+          "detail": "closed"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "CONFLICTED",
+          "value": null,
+          "source_ids": [
+            "receipt",
+            "closed"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "unverified-merge-claim-conflicts",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        },
+        {
+          "id": "claimed-merged",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "merged",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://claimed-merged",
+            "role": "author"
+          },
+          "detail": "merged"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "CONFLICTED",
+          "value": null,
+          "source_ids": [
+            "receipt",
+            "claimed-merged"
+          ],
+          "superseded_ids": []
+        }
+      ],
+      "excluded": {}
+    }
+  },
+  {
+    "name": "valid-merge-transition",
+    "input": {
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-18T12:00:00Z",
+      "records": [
+        {
+          "id": "checkpoint",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T09:00:00Z",
+          "recorded_at": "2026-12-18T09:00:00Z",
+          "value": "local-only",
+          "basis": "REPORTED",
+          "source": {
+            "locator": "fixture://checkpoint",
+            "role": "author"
+          },
+          "detail": "Remediation exists locally; not published at this checkpoint."
+        },
+        {
+          "id": "receipt",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T10:00:00Z",
+          "recorded_at": "2026-12-18T10:00:00Z",
+          "value": "published",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://receipt",
+            "role": "repository"
+          },
+          "detail": "Synthetic GitHub receipt shows the remediation revision on the PR branch."
+        },
+        {
+          "id": "merged",
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "recorded_at": "2026-12-18T11:00:00Z",
+          "value": "merged",
+          "basis": "OBSERVED",
+          "source": {
+            "locator": "fixture://merged",
+            "role": "repository"
+          },
+          "detail": "merged"
+        }
+      ],
+      "required": []
+    },
+    "expected": {
+      "groups": [
+        {
+          "subject": "synthetic-noetome-pr-9",
+          "revision": "synthetic-r2",
+          "scope": "remediation",
+          "aspect": "publication",
+          "status": "OBSERVED",
+          "value": "merged",
+          "source_ids": [
+            "merged"
+          ],
+          "superseded_ids": [
+            "checkpoint",
+            "receipt"
+          ]
+        }
+      ],
+      "excluded": {}
+    }
+  }
+]

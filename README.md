@@ -10,12 +10,13 @@ A collection of portable Agent Skills for research, independent learning and fut
 |---|---|---|
 | interesting-things | Research discovery, evidence-weighted ranking and intellectual exploration | [SKILL.md](interesting-things/SKILL.md) |
 | teach-me | Adaptive teaching, prerequisite maps and independent assessment | [SKILL.md](teach-me/SKILL.md) |
+| catch-up | Read-only context reconstruction, decision provenance and proposed handoffs | [SKILL.md](catch-up/SKILL.md) |
 
 Each skill directory is self-contained. Use the same pattern for future skills: a short skill definition, supporting references as needed, and behavioural acceptance tests. Keep personal learner state outside the repository.
 
 ## Start
 
-Copy each complete skill directory (`interesting-things/`, `teach-me/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
+Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
 
 Try:
 - "Interesting things" — a numbered, sourced menu of discoveries.
@@ -25,24 +26,29 @@ Try:
 - "Teach me Galois connections in a research lab format."
 - "Quiz me on numerical stability; don't give hints until I answer."
 - "Save state" or "Resume from this JSON."
+- "Catch me up on Noetome PR #9" — reconstruct the known state without starting work.
+- "Why did we decide that?" — trace the actual decision record.
+- "What should I pass to Astra?" — draft a handoff without sending it.
 
 Default discovery: recent and archival sources, ranked for value with breadth and caveats. Default tutor: one question per turn; direct briefing and research lab are available. Teaching is not automatically triggered by ordinary explanation requests.
 
 ## State
 
-Both skills include the same seed research profile and state schema (version 1.0.0). They remain functional if installed separately. Update the profile only when you choose to revise the research context; keep the copies identical when updating both skills. The profile is dated, not live repository status. Do not commit private learner records to a public repository.
+The discovery and teaching skills include the same seed research profile and state schema (version 1.0.0). They remain functional if installed separately. Update the profile only when you choose to revise the research context; keep the copies identical when updating both skills. The profile is dated, not live repository status. Do not commit private learner records to a public repository.
 
-Copy `examples/empty-state.json` to a private location of your choice for persistence (or paste it directly into a conversation). Tell the agent to use that file when you want continuity; it has no prefilled assessment or history. Its timestamp is an illustrative placeholder; update it on first use. A state file is not automatically discovered, loaded, saved or synchronised. The agent can produce an updated JSON object when you ask. Pass the latest state to either skill. In a text-only host, copy/paste works.
+Copy `examples/empty-state.json` to a private location of your choice for persistence (or paste it directly into a conversation). Tell the agent to use that file when you want continuity; it has no prefilled assessment or history. Its timestamp is an illustrative placeholder; update it on first use. A state file is not automatically discovered, loaded, saved or synchronised. The agent can produce an updated JSON object when you ask. Pass the latest learning state to either discovery or teaching skill. Catch-up uses a separate proposed-handoff schema, not the learner state; it never writes checkpoints. In a text-only host, copy/paste works.
 
 `examples/sample-state.json` is synthetic; never import as your real assessment.
 `examples/sample-discovery.json` demonstrates a report only and is not a fresh research scan.
 
 ## Attribution and versioning
 
-The teaching skill adapts Jane Street's MIT-licensed `socratic-tutor`. Its original licence is in `teach-me/LICENSE.md`; provenance and changes are in that skill's references. No claim of upstream endorsement. The repository's existing [Apache-2.0 licence](LICENSE) applies to original contributions; the upstream material in teach-me retains its MIT terms and copyright notice.
+The teaching skill adapts Jane Street's MIT-licensed `socratic-tutor`. Its original licence is in `teach-me/LICENSE.md`; provenance and changes are in that skill's references. Catch-up draws on Lauren Tan (poteto)'s MIT-licensed pstack recall and why skills; see [catch-up attribution](catch-up/references/upstream-notice.md) and [licence](catch-up/LICENSE.md). No claim of upstream endorsement. The repository's existing [Apache-2.0 licence](LICENSE) applies to original contributions; the upstream material in teach-me retains its MIT terms and copyright notice.
 
 This repository distributes skill source for review and optional installation. It does not install or activate skills in any host, and contains no real learner assessments.
 
 ## Optional validation
 
 With Python 3 and installed `PyYAML` and `jsonschema`, run `python tests/validate_pack.py` in this directory. The validator checks frontmatter, internal reference paths, schema syntax, shared-file identity, examples and selected semantic invariants. It does not call any external services. The skills also describe manual checks for hosts without Python.
+
+For catch-up, run `python -B tests/validate_catch_up.py`. It checks structured normalised evidence fixtures, schema and handoff invariants. Live model behavioural testing is a separate step; see `tests/catch-up/forward-test-cases.md`.
