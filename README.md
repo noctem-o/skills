@@ -11,12 +11,13 @@ A collection of portable Agent Skills for research, independent learning and fut
 | interesting-things | Research discovery, evidence-weighted ranking and intellectual exploration | [SKILL.md](interesting-things/SKILL.md) |
 | teach-me | Adaptive teaching, prerequisite maps and independent assessment | [SKILL.md](teach-me/SKILL.md) |
 | catch-up | Read-only context reconstruction, decision provenance and proposed handoffs | [SKILL.md](catch-up/SKILL.md) |
+| workflow-discovery | Evidence-led workflow improvement, skill discovery and evaluation proposals | [SKILL.md](workflow-discovery/SKILL.md) |
 
 Each skill directory is self-contained. Use the same pattern for future skills: a short skill definition, supporting references as needed, and behavioural acceptance tests. Keep personal learner state outside the repository.
 
 ## Start
 
-Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
+Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`, `workflow-discovery/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
 
 Try:
 - "Interesting things" — a numbered, sourced menu of discoveries.
@@ -29,6 +30,8 @@ Try:
 - "Catch me up on Noetome PR #9" — reconstruct the known state without starting work.
 - "Why did we decide that?" — trace the actual decision record.
 - "What should I pass to Astra?" — draft a handoff without sending it.
+- "What skills would help me?" — analyse relevant authorised examples and propose the smallest useful interventions.
+- "Did this skill actually help?" — review evidence or design a bounded comparison without running one.
 
 Default discovery: recent and archival sources, ranked for value with breadth and caveats. Default tutor: one question per turn; direct briefing and research lab are available. Teaching is not automatically triggered by ordinary explanation requests.
 
@@ -52,3 +55,5 @@ This repository distributes skill source for review and optional installation. I
 With Python 3 and installed `PyYAML` and `jsonschema`, run `python tests/validate_pack.py` in this directory. The validator checks frontmatter, internal reference paths, schema syntax, shared-file identity, examples and selected semantic invariants. It does not call any external services. The skills also describe manual checks for hosts without Python.
 
 For catch-up, run `python -B tests/validate_catch_up.py`. It checks structured normalised evidence fixtures, schema and handoff invariants. Live model behavioural testing is a separate step; see `tests/catch-up/forward-test-cases.md`.
+
+For workflow-discovery, run `python -B tests/validate_workflow_discovery.py`. This checks the optional advisory report schema, references and selected evidence invariants with synthetic cases. See [forward tests](tests/workflow-discovery/forward-test-cases.md) for separate model behaviour tests. It requires no private records.

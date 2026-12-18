@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "discover",
+  "scope": "Synthetic internal document review",
+  "as_of": "2026-12-18",
+  "coverage": "Two independent synthetic task episodes; no other history.",
+  "limitations": [
+    "No observed trial outcome."
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "episode_id": "p1",
+      "locator": "synthetic:p1",
+      "kind": "direct-user",
+      "date": null,
+      "observation": "User requested title, date, decision in feedback."
+    },
+    {
+      "id": "e2",
+      "episode_id": "p2",
+      "locator": "synthetic:p2",
+      "kind": "direct-user",
+      "date": null,
+      "observation": "User requested same three fields on a separate review."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "r1",
+      "name": "Review checklist",
+      "route": "template",
+      "priority": "medium",
+      "confidence": "supported",
+      "basis": "recurrence",
+      "evidence_ids": [
+        "e1",
+        "e2"
+      ],
+      "counterevidence_ids": [],
+      "scope": "Monthly internal document review",
+      "observation": "Two separate reviews required the same missing fields.",
+      "hypothesis": "A short template could avoid an extra clarification turn.",
+      "alternative_explanation": "The omission could be caused by changing review requirements.",
+      "reason": "No multi-step procedure is needed.",
+      "triggers": [],
+      "non_triggers": [],
+      "test": "Compare completeness and correction turns on three new documents against the existing workflow.",
+      "evaluation": "proposed",
+      "evaluation_evidence_ids": []
+    }
+  ],
+  "next_step": "Ask whether a template is wanted.",
+  "authority": "proposal-only"
+}

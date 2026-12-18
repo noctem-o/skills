@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow discovery advisory report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "scope",
+    "as_of",
+    "coverage",
+    "limitations",
+    "evidence",
+    "recommendations",
+    "next_step",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mode": {
+      "enum": [
+        "discover",
+        "review",
+        "draft",
+        "evaluate"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "episode_id",
+          "locator",
+          "kind",
+          "date",
+          "observation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "episode_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "direct-user",
+              "direct-result",
+              "reported",
+              "summary"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "route",
+          "priority",
+          "confidence",
+          "basis",
+          "evidence_ids",
+          "counterevidence_ids",
+          "scope",
+          "observation",
+          "hypothesis",
+          "alternative_explanation",
+          "reason",
+          "triggers",
+          "non_triggers",
+          "test",
+          "evaluation",
+          "evaluation_evidence_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route": {
+            "enum": [
+              "reuse-skill",
+              "revise-skill",
+              "new-skill",
+              "rule",
+              "template",
+              "helper",
+              "automation",
+              "documentation",
+              "capability",
+              "retirement",
+              "no-change",
+              "gather-evidence"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "supported",
+              "provisional",
+              "conflicted",
+              "unknown"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "recurrence",
+              "explicit-instruction",
+              "hypothesis",
+              "insufficient"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "counterevidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternative_explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "non_triggers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "test": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evaluation": {
+            "enum": [
+              "proposed",
+              "pilot",
+              "supported",
+              "revise",
+              "reject",
+              "inconclusive"
+            ]
+          },
+          "evaluation_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "maxItems": 5
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "const": "proposal-only"
+    }
+  }
+}
