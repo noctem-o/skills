@@ -1,0 +1,6 @@
+# Optional private checkpoints and local tooling artifacts.
+/state/
+/.recension/
+__pycache__/
+*.pyc
+.venv/
