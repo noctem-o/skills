@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T12:00:00Z",
+  "window": "Illustrative report based on upstream inspected for pack creation; no fresh discovery scan.",
+  "coverage": [
+    {
+      "source": "Jane Street GitHub repository",
+      "status": "checked",
+      "note": "Upstream skill and licence inspected during pack creation; this is an example, not a trending check."
+    }
+  ],
+  "history_available": false,
+  "items": [
+    {
+      "id": "D-20261218-01",
+      "rank": 1,
+      "key": "github:janestreet/agent_skills",
+      "title": "Jane Street's Socratic tutor",
+      "lane": "adjacent",
+      "sources": [
+        {
+          "title": "socratic-tutor/SKILL.md",
+          "url": "https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md",
+          "type": "repository",
+          "date": null,
+          "access": "full",
+          "version": "master (mutable)"
+        }
+      ],
+      "claims": [
+        {
+          "label": "REPORTED",
+          "text": "The skill uses a diagnostic and competency-based Socratic instruction.",
+          "source_indices": [
+            0
+          ]
+        },
+        {
+          "label": "HYPOTHESIS",
+          "text": "A related method could help a researcher independently assess technical agent outputs.",
+          "source_indices": [
+            0
+          ]
+        }
+      ],
+      "relevance": "A possible method for improving research competency rather than increasing output alone.",
+      "caveat": "A prompt specification is not itself evidence of improved learner outcomes.",
+      "next_step": "Compare recognition of a method with independent application to an unseen problem.",
+      "prerequisites": [],
+      "effort": "short-reading"
+    }
+  ],
+  "notes": [
+    "Illustrative report; no claims about current popularity or the researcher's proficiency."
+  ]
+}

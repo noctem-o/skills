@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "updated_at": "2026-12-18T12:00:00Z",
+  "learner": "Synthetic learner",
+  "topics": [
+    {
+      "id": "floating-point",
+      "label": "Floating-point validation",
+      "objective": "Evaluate disagreement between numerical paths.",
+      "competencies": [
+        {
+          "scope": "Reason about simple non-associativity examples, not all IEEE 754 properties.",
+          "prerequisites": [],
+          "confirmed_level": 4,
+          "provisional_level": null,
+          "level_rationale": "Synthetic example: two independent novel cases, including interleaved retrieval.",
+          "level_evidence_ids": [
+            "ev-fp-1",
+            "ev-fp-2"
+          ],
+          "review_needed": false,
+          "review_due": "2026-12-19",
+          "review_streak": 0,
+          "evidence": [
+            {
+              "id": "ev-fp-1",
+              "at": "2026-12-18T11:00:00Z",
+              "prompt": "Explain an unfamiliar case in which changing addition order changes a float result.",
+              "criterion": "Connect intermediate rounding and magnitude differences to output.",
+              "assessed_level": 4,
+              "outcome": "pass",
+              "assistance": "none",
+              "delayed_retrieval": false,
+              "kind": "transfer",
+              "source": "learner-response",
+              "summary": "Synthetic learner explained loss of a small term and contrasted two orderings."
+            },
+            {
+              "id": "ev-fp-2",
+              "at": "2026-12-18T11:45:00Z",
+              "prompt": "After intervening work, predict why summing numbers of mixed signs may depend on evaluation order.",
+              "criterion": "Independent explanation of cancellation and rounded intermediate sums.",
+              "assessed_level": 4,
+              "outcome": "pass",
+              "assistance": "none",
+              "delayed_retrieval": true,
+              "kind": "application",
+              "source": "learner-response",
+              "summary": "Synthetic learner predicted ordering sensitivity and gave a correct qualified explanation."
+            }
+          ],
+          "misconceptions": [],
+          "id": "fp-order",
+          "label": "Operation ordering"
+        },
+        {
+          "scope": "Distinguish oracle evidence from agreement between implementations.",
+          "prerequisites": [
+            "fp-order"
+          ],
+          "confirmed_level": null,
+          "provisional_level": null,
+          "level_rationale": null,
+          "level_evidence_ids": [],
+          "review_needed": false,
+          "review_due": null,
+          "review_streak": 0,
+          "evidence": [],
+          "misconceptions": [],
+          "id": "fp-oracles",
+          "label": "Independent numerical oracles"
+        }
+      ]
+    }
+  ],
+  "discovery_history": [
+    {
+      "key": "github:janestreet/agent_skills",
+      "title": "Jane Street agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "feedback": [
+        {
+          "at": "2026-12-18T10:00:00Z",
+          "action": "selected",
+          "note": "Illustrative feedback only."
+        }
+      ]
+    }
+  ],
+  "active_session": {
+    "id": "session-demo",
+    "topic_id": "floating-point",
+    "mode": "lab",
+    "target_level": 4,
+    "focus_id": "fp-oracles",
+    "objective": "Identify an independent reference",
+    "next_prompt": "Two implementations agree. What does that tell us, and what does it fail to establish?",
+    "updated_at": "2026-12-18T12:00:00Z"
+  }
+}
