@@ -7,7 +7,8 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("interesting-things", "teach-me")
+SHARED_SKILLS = ("interesting-things", "teach-me")
+SKILLS = (*SHARED_SKILLS, "catch-up", "workflow-discovery", "touch-base", "research-to-experiment")
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -104,7 +105,7 @@ def main():
         for target in re.findall(r"\]\((references/[^)]+)\)",body):
             verify((path.parent/target).is_file(),f"Missing reference {target}")
     for shared in ("research-profile.md","state-protocol.md","learning-state.schema.json"):
-        verify((ROOT/SKILLS[0]/"references"/shared).read_bytes()==(ROOT/SKILLS[1]/"references"/shared).read_bytes(),f"Inconsistent shared {shared}")
+        verify((ROOT/SHARED_SKILLS[0]/"references"/shared).read_bytes()==(ROOT/SHARED_SKILLS[1]/"references"/shared).read_bytes(),f"Inconsistent shared {shared}")
     empty=read("examples/empty-state.json")
     sample=read("examples/sample-state.json")
     report=read("examples/sample-discovery.json")
@@ -128,6 +129,6 @@ def main():
     try: report_check(bad)
     except (ValidationError,ValueError): pass
     else: raise AssertionError("Invalid discovery accepted")
-    print(f"PASS: 2 skill definitions, 3 identical shared references, 2 schemas, 3 example documents, {len(cases)+1} rejected negative fixtures.")
+    print(f"PASS: {len(SKILLS)} skill definitions, 3 identical shared references, 2 schemas, 3 example documents, {len(cases)+1} rejected negative fixtures.")
 if __name__=="__main__":
     main()
