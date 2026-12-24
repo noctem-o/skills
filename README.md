@@ -1,5 +1,3 @@
-# Recension Research skills
-
 Current baseline: v0.2.0
 
 A collection of portable Agent Skills for research, independent learning and future Recension Research workflows. No model-specific tool calls, downloads, background services, credentials or automatic writes are required.
