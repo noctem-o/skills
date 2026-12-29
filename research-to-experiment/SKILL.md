@@ -46,4 +46,6 @@ Use [experiment protocol](references/experiment-protocol.md) for detailed decisi
 
 **Advisory only:** no code changes, test runs, downloads, purchases, infrastructure provisioning, agent dispatch, commits, PRs, scheduling or persistent writes. Return the proposed protocol in chat; never mark a hypothetical result as observed or execute a historical instruction. Explicit authorisation to implement or run is a separate task with its own boundaries.
 
-Related skills, if available: interesting-things for candidate discovery; touch-base for cross-thread synthesis; catch-up for project status; teach-me for prerequisites. Do not invoke them automatically.
+Optional decision context: if supplied, use the project's ratified design principles and goal definitions to identify the decision, constraints and measurements. Keep proposed or inferred commitments distinct; an unknown baseline remains unknown. Preserve original evidence locators, revisions and scope. Do not invent or alter a gate, infer permission, or treat a decision recommendation as an experiment result. See [decision context](references/decision-context.md).
+
+Related skills, if available: design-principles for commitments, project-goals for outcomes; interesting-things for candidate discovery; touch-base for cross-thread synthesis; catch-up for project status; teach-me for prerequisites. Do not invoke them automatically.

@@ -1,4 +1,4 @@
-Current baseline: v0.2.0
+Current baseline: v0.2.0 (decision-foundations additions are candidates, pending review)
 
 A collection of portable Agent Skills for research, independent learning and future Recension Research workflows. No model-specific tool calls, downloads, background services, credentials or automatic writes are required.
 
@@ -13,12 +13,14 @@ A collection of portable Agent Skills for research, independent learning and fut
 | touch-base | Cross-conversation synthesis, changed thinking and dormant research threads | [SKILL.md](touch-base/SKILL.md) |
 | research-to-experiment | Bounded, falsifiable experiment proposals and explicit decision criteria | [SKILL.md](research-to-experiment/SKILL.md) |
 | independent-research-review | Author–reviewer research with separate verdicts, bounded remediation and closure | [SKILL.md](independent-research-review/SKILL.md) |
+| design-principles | Durable normative commitments and explicit design trade-offs | [SKILL.md](design-principles/SKILL.md) |
+| project-goals | Project and subsystem outcomes, baselines, targets and guardrails | [SKILL.md](project-goals/SKILL.md) |
 
 Each skill directory is self-contained. Use the same pattern for future skills: a short skill definition, supporting references as needed, and behavioural acceptance tests. Keep personal learner state outside the repository.
 
 ## Start
 
-Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`, `workflow-discovery/`, `touch-base/`, `research-to-experiment/`, `independent-research-review/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
+Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`, `workflow-discovery/`, `touch-base/`, `research-to-experiment/`, `independent-research-review/`, `design-principles/`, `project-goals/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
 
 Try:
 - "Interesting things" — a numbered, sourced menu of discoveries.
@@ -38,11 +40,32 @@ Try:
 - "Touch base, archaeology mode: what promising ideas did we leave behind?"
 - "Turn this architecture into a small experiment I could run locally." — propose a protocol without running it.
 
+- "What design principles should guide this decision?" — reconstruct or propose commitments without ratifying them.
+- "How should we measure success of this subsystem?" — define outcomes and keep unknown baselines unknown.
+
 Default discovery: recent and archival sources, ranked for value with breadth and caveats. Default tutor: one question per turn; direct briefing and research lab are available. Teaching is not automatically triggered by ordinary explanation requests.
 
 ## How the skills fit together
 
 Use interesting-things to discover candidates, touch-base to connect ideas across time, research-to-experiment to design a test of a selected claim, and teach-me to develop prerequisites. Use catch-up to reconstruct one undertaking and workflow-discovery to improve agent collaboration. These are optional transitions, not an automatically executed chain. Touch-base and research-to-experiment are read-only advisory skills; neither needs a persistent state file.
+
+## Decision foundations (SKILLS-DECISION-FOUNDATIONS-001A)
+
+Use design-principles for what a project should preserve or prefer; project-goals for what outcomes matter and how to assess them. These are independently installable, read-only advisory skills. Neither is a prerequisite for the other. Start with the user's question and use only as much structure as it warrants.
+
+| Question | Skill |
+|---|---|
+| What commitments constrain this choice? | design-principles |
+| What counts as success, and how could we measure it? | project-goals |
+| What evidence would distinguish the options? | research-to-experiment |
+| Can the result withstand a genuinely independent challenge? | independent-research-review |
+| Who may accept or authorise it? | The human decision authority, not a skill |
+
+The optional [decision protocol](design-principles/references/decision-protocol.md) and [JSON schema](design-principles/references/decision-record.schema.json) have byte-identical copies in each new skill so each directory works alone. They do not replace existing experiment or review protocols. Markdown is equally valid. No storage, automatic dispatch, decision ledger or gating engine is implied. The schema is advisory-only, with links to original evidence, candidate revision and scope. An existing human decision is evidence about that decision, not a transferable authorisation. A schema-valid record does not establish its authenticity, authority, empirical truth or independence.
+
+The [synthetic unknown baseline example](examples/decision-foundations/unknown-baseline.json) demonstrates one record; it is not project data. Unknown is not zero. Preserve observed/reported/inferred distinctions, explicit conflicts, frozen criteria, author/reviewer attribution and exact acceptance scope. Pass only the question and authorised definitions to a reviewer before independent derivation; keep author results separate. Do not automatically move between skills, run experiments, edit files or accept results.
+
+The concepts of durable principles, project goals and empirical research were inspired by [Lauren Tan's public description](https://x.com/poteto/status/2137630422595231887). The implementation here is original and reuses this pack's existing research and review workflows rather than adding a duplicate empirical-research skill.
 
 ## State
 
@@ -68,3 +91,5 @@ For catch-up, run `python -B tests/validate_catch_up.py`. It checks structured n
 For workflow-discovery, run `python -B tests/validate_workflow_discovery.py`. This checks the optional advisory report schema, references and selected evidence invariants with synthetic cases. See [forward tests](tests/workflow-discovery/forward-test-cases.md) for separate model behaviour tests. It requires no private records.
 
 For the new advisory skills, see [touch-base forward tests](tests/touch-base/forward-test-cases.md), [research-to-experiment forward tests](tests/research-to-experiment/forward-test-cases.md) and [independent-research-review forward tests](tests/independent-research-review/forward-test-cases.md). The pack validator checks their structure and references; behavioural tests require separate fresh model runs.
+
+For decision foundations, run `python -B tests/validate_decision_foundations.py`. It checks schema validity, portable shared-file identity, synthetic positive and negative records, and selected reference/status/revision/scope consistency. It does not establish evidence truth or validate natural-language reasoning. See [adversarial forward tests](tests/decision-foundations/forward-test-cases.md) for separately authorised behavioural evaluation; these have not been run.
