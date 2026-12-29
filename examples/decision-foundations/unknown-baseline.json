@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "synthetic-001",
+  "project": "Synthetic replay tool",
+  "subject": {"question": "Should we investigate a replay index?", "revision": "candidate-a", "scope": "offline replay"},
+  "decision_owner": null,
+  "principles": [{"id": "P-01", "statement": "Prefer reproducible traces", "status": "proposed", "source": null, "authority_evidence_ids": []}],
+  "goals": [{"id": "G-01", "statement": "Reduce reconstruction time without loss of provenance", "status": "proposed", "source": null, "authority_evidence_ids": []}],
+  "baselines": [{"goal_id": "G-01", "metric": "Median reconstruction time", "status": "unknown", "value": null, "unit": "minutes", "evidence_ids": [], "comparability": "No baseline run or fixed task set."}],
+  "evidence": [{"id": "E-01", "proposition": "A replay index may help", "status": "inferred", "source": null, "limitations": "Hypothesis only."}],
+  "options": [
+    {"id": "O-01", "description": "Keep current replay", "principle_ids": ["P-01"], "goal_ids": ["G-01"], "evidence_ids": [], "tradeoffs": "No change; baseline unknown."},
+    {"id": "O-02", "description": "Investigate index", "principle_ids": ["P-01"], "goal_ids": ["G-01"], "evidence_ids": ["E-01"], "tradeoffs": "Potential speedup versus complexity."}
+  ],
+  "assessment": {"recommendation": "investigate", "option_id": "O-02", "rationale": "A bounded comparison could distinguish options.", "unresolved": ["Baseline", "Decision owner", "Provenance guardrail"], "empirical_outcome": "not-run", "run_evidence_ids": []},
+  "authority": "advisory-only"
+}

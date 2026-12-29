@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED_SKILLS = ("interesting-things", "teach-me")
-SKILLS = (*SHARED_SKILLS, "catch-up", "workflow-discovery", "touch-base", "research-to-experiment", "independent-research-review")
+SKILLS = (*SHARED_SKILLS, "catch-up", "workflow-discovery", "touch-base", "research-to-experiment", "independent-research-review", "design-principles", "project-goals")
 def read(path):
     return json.loads((ROOT / path).read_text())
 
