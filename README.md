@@ -12,12 +12,13 @@ A collection of portable Agent Skills for research, independent learning and fut
 | workflow-discovery | Evidence-led workflow improvement, skill discovery and evaluation proposals | [SKILL.md](workflow-discovery/SKILL.md) |
 | touch-base | Cross-conversation synthesis, changed thinking and dormant research threads | [SKILL.md](touch-base/SKILL.md) |
 | research-to-experiment | Bounded, falsifiable experiment proposals and explicit decision criteria | [SKILL.md](research-to-experiment/SKILL.md) |
+| independent-research-review | Author–reviewer research with separate verdicts, bounded remediation and closure | [SKILL.md](independent-research-review/SKILL.md) |
 
 Each skill directory is self-contained. Use the same pattern for future skills: a short skill definition, supporting references as needed, and behavioural acceptance tests. Keep personal learner state outside the repository.
 
 ## Start
 
-Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`, `workflow-discovery/`, `touch-base/`, `research-to-experiment/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
+Copy each complete skill directory (`interesting-things/`, `teach-me/`, `catch-up/`, `workflow-discovery/`, `touch-base/`, `research-to-experiment/`, `independent-research-review/`) to the skill directory supported by your chosen agent, or use that agent's import interface if it supports folders/archives. Installation locations and automatic trigger behaviour depend on the host. Do not place the entire pack into a single skill folder. In a generic chatbot, paste the relevant SKILL.md and the referenced files, or attach them and ask the model to follow them. If automatic invocation fails, explicitly say to use the named skill.
 
 Try:
 - "Interesting things" — a numbered, sourced menu of discoveries.
@@ -66,4 +67,4 @@ For catch-up, run `python -B tests/validate_catch_up.py`. It checks structured n
 
 For workflow-discovery, run `python -B tests/validate_workflow_discovery.py`. This checks the optional advisory report schema, references and selected evidence invariants with synthetic cases. See [forward tests](tests/workflow-discovery/forward-test-cases.md) for separate model behaviour tests. It requires no private records.
 
-For the new advisory skills, see [touch-base forward tests](tests/touch-base/forward-test-cases.md) and [research-to-experiment forward tests](tests/research-to-experiment/forward-test-cases.md). The pack validator checks their structure and references; behavioural tests require separate fresh model runs.
+For the new advisory skills, see [touch-base forward tests](tests/touch-base/forward-test-cases.md), [research-to-experiment forward tests](tests/research-to-experiment/forward-test-cases.md) and [independent-research-review forward tests](tests/independent-research-review/forward-test-cases.md). The pack validator checks their structure and references; behavioural tests require separate fresh model runs.
